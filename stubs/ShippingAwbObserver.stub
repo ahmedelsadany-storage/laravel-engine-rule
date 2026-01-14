@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Observers;
+
+use App\Models\ShippingAwb;
+use Storageitsolutions\LaravelRuleEngine\Facades\RuleEngine;
+
+class ShippingAwbObserver
+{
+    public function created(ShippingAwb $awb): void
+    {
+        RuleEngine::dispatchEvent('awb.created', ['awb' => $awb->toArray()], ['run_actions' => true]);
+    }
+
+    public function updated(ShippingAwb $awb): void
+    {
+        RuleEngine::dispatchEvent('awb.updated', ['awb' => $awb->toArray()], ['run_actions' => true]);
+    }
+}

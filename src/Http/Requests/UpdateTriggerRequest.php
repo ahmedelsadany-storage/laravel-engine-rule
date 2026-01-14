@@ -1,0 +1,33 @@
+<?php
+
+namespace Storageitsolutions\LaravelRuleEngine\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateTriggerRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'label' => ['sometimes','nullable','string','max:190'],
+            'definition' => ['sometimes','nullable','array'],
+            'is_active' => ['sometimes','boolean'],
+
+            // convenience fields (if definition not provided)
+            'model' => ['sometimes','string'],
+            'event' => ['sometimes','string'],
+            'sources' => ['sometimes','array'],
+            'facts' => ['sometimes','array'],
+            'actions' => ['sometimes','array'],
+            'operators' => ['sometimes','array'],
+            'operand_types' => ['sometimes','array'],
+            'limits' => ['sometimes','array'],
+            'handler' => ['sometimes','string'],
+        ];
+    }
+}
